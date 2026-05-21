@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Speedo Juice Bar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="font-family: Arial; padding:20px; max-width:900px; margin:auto;">
+
+<h1>🧃 Speedo Juice Bar</h1>
+<p>Fresh Juice Made Per Order • Delivery & Collection</p>
+
+<h2>🔥 Best Sellers</h2>
+<div>Tropical Mix – R45</div>
+<div>Berry Blast – R50</div>
+<div>Green Detox – R45</div>
+
+<hr>
+
+<h2>🛒 Menu</h2>
+
+<h3>🥤 Juices</h3>
+<button onclick="addItem('Tropical Mix',45)">Tropical Mix - R45</button><br><br>
+<button onclick="addItem('Berry Blast',50)">Berry Blast - R50</button><br><br>
+<button onclick="addItem('Green Detox',45)">Green Detox - R45</button>
+
+<h3>🥪 Breakfast</h3>
+<button onclick="addItem('Toasted Sandwich',35)">Toasted Sandwich - R35</button><br><br>
+<button onclick="addItem('Chicken Mayo',45)">Chicken Mayo - R45</button>
+
+<h3>🍰 Desserts</h3>
+<button onclick="addItem('Waffles',40)">Waffles - R40</button><br><br>
+<button onclick="addItem('Pancakes',35)">Pancakes - R35</button>
+
+<hr>
+
+<h2>🧾 Your Order</h2>
+<div id="cart"></div>
+<p><b>Total: R<span id="total">0</span></b></p>
+
+<h3>Your Details</h3>
+<input id="name" placeholder="Name"><br><br>
+<input id="phone" placeholder="Phone"><br><br>
+
+<button onclick="orderWhatsApp()">Order via WhatsApp</button>
+
+<hr>
+
+<h2>📅 Event Booking</h2>
+
+<select id="package">
+  <option>Basic – R1500</option>
+  <option>Standard – R2500</option>
+</select><br><br>
+
+<input id="eventName" placeholder="Name"><br><br>
+<input id="eventPhone" placeholder="Phone"><br><br>
+<input id="eventDate" placeholder="Date"><br><br>
+<input id="eventLocation" placeholder="Location"><br><br>
+
+<button onclick="bookEvent()">Send Booking</button>
+
+<script>
+let cart = [];
+
+function addItem(name, price){
+  let item = cart.find(i => i.name === name);
+  if(item){
+    item.qty++;
+  } else {
+    cart.push({name, price, qty:1});
+  }
+  renderCart();
+}
+
+function renderCart(){
+  let html = "";
+  let total = 0;
+
+  cart.forEach(item=>{
+    total += item.price * item.qty;
+    html += `${item.name} x${item.qty}<br>`;
+  });
+
+  document.getElementById("cart").innerHTML = html;
+  document.getElementById("total").innerText = total;
+}
+
+function orderWhatsApp(){
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  let message = "Order:%0A";
+
+  cart.forEach(item=>{
+    message += `- ${item.name} x${item.qty}%0A`;
+  });
+
+  message += `%0ATotal:R${document.getElementById("total").innerText}%0A${name}%0A${phone}`;
+
+  window.open(`https://wa.me/27606102051?text=${message}`);
+}
+
+function bookEvent(){
+  let name = document.getElementById("eventName").value;
+  let phone = document.getElementById("eventPhone").value;
+  let date = document.getElementById("eventDate").value;
+  let location = document.getElementById("eventLocation").value;
+  let pack = document.getElementById("package").value;
+
+  let msg = `EVENT BOOKING%0AName:${name}%0APhone:${phone}%0APackage:${pack}%0ADate:${date}%0ALocation:${location}`;
+
+  window.open(`https://wa.me/27606102051?text=${msg}`);
+}
+</script>
+
+</body>
+</html>
